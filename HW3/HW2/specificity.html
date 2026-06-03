@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Specificity Game</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="style.css" />
+    <style>
+       
+        h1 {
+            color: darkorchid;
+        }
+
+        p {
+            color: gray;
+            font-size: 1rem;
+            font-family: Georgia, serif;
+            line-height: 1.4;
+            padding: 4px 0;
+        }
+
+        .info {
+            color: steelblue;
+            font-size: 1.25rem;
+            background-color: #e8f4fd;
+            padding: 8px 14px;
+            border-left: 5px solid steelblue;
+            font-family: Arial, sans-serif;
+        }
+
+        #warning {
+            color: darkred;
+            font-size: 0.8rem;
+            font-style: italic;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            border: 2px dashed darkred;
+            padding: 10px;
+            background-color: #fff0f0;
+            font-family: 'Courier New', monospace;
+        }
+
+        #warning.info {
+            color: darkorange;
+            background-color: #fff7e0;
+            border: 2px solid darkorange;
+            font-size: 1.1rem;
+            font-style: normal;
+            letter-spacing: 0.03em;
+        }
+        .spec-demo {
+            background: var(--clr-surface);
+            border: 1.5px solid var(--clr-border);
+            border-radius: var(--radius-md);
+            padding: 1.5rem 2rem;
+            margin-top: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .answer-box {
+            background: #EEEDFE;
+            border-left: 4px solid var(--clr-primary);
+            padding: 0.85rem 1.25rem;
+            border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+            margin: 0.5rem 0 1.5rem;
+            font-size: 0.95rem;
+            color: var(--clr-text);
+        }
+    </style>
+</head>
+<body>
+
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header>
+    <a href="index.html" class="site-title">Anita<span>Ciociltea</span></a>
+    <nav aria-label="Main navigation">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About / CV</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="portfolio.html">Portfolio</a></li>
+        <li><a href="overview.html">Overview</a></li>
+        <li><a href="card.html">Business Card</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="chatbot.html">Chatbot</a></li>
+        <li><a href="specificity.html" class="active" aria-current="page">Specificity</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <h1>title1</h1>
+
+    <p style="color:var(--clr-muted);font-size:1.05rem;margin-bottom:1.5rem;">
+      Lab 4 &mdash; Exercise 1: CSS Specificity Game. Open DevTools to inspect which rule wins for each paragraph.
+    </p>
+
+    <section class="spec-demo" aria-label="Specificity demo paragraphs">
+      <p>Paragraph A</p>
+      <p class="info">Paragraph B</p>
+      <p id="warning">Paragraph C</p>
+      <p class="info" id="warning">Paragraph D</p>
+    </section>
+
+    <section aria-labelledby="score-h">
+      <h2 id="score-h">Specificity Score Table</h2>
+      <div class="table-wrapper">
+        <table aria-label="Specificity scores">
+          <caption>How specificity is calculated — (inline, IDs, classes, elements)</caption>
+          <thead>
+            <tr>
+              <th scope="col">Rule / Selector</th>
+              <th scope="col">Score (a,b,c,d)</th>
+              <th scope="col">Color applied</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>p</td><td>0,0,0,1</td><td>gray</td></tr>
+            <tr><td>.info</td><td>0,0,1,0</td><td>steelblue</td></tr>
+            <tr><td>#warning</td><td>0,1,0,0</td><td>darkred</td></tr>
+            <tr><td>#warning.info</td><td>0,1,1,0</td><td>darkorange</td></tr>
+            <tr><td>style="" (inline)</td><td>1,0,0,0</td><td>wins over all above</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="qa-h">
+      <h2 id="qa-h">Questions &amp; Answers</h2>
+
+      <h3>Paragraph A — which rules apply and where do properties come from?</h3>
+      <div class="answer-box">
+        Only the element selector <code>p</code> matches (score 0,0,0,1).
+        All properties — color:gray, font-size:1rem, font-family:Georgia, line-height:1.4, padding:4px 0 — come from the <code>p</code> rule.
+      </div>
+
+      <h3>Paragraph B — which rules apply and where do properties come from?</h3>
+      <div class="answer-box">
+        Both <code>p</code> (0,0,0,1) and <code>.info</code> (0,0,1,0) match.
+        <code>.info</code> wins on every conflicting property because class beats element.
+        Result: color:steelblue, font-size:1.25rem, font-family:Arial, background:#e8f4fd, padding:8px 14px, border-left from <code>.info</code>;
+        line-height:1.4 from <code>p</code> (only <code>p</code> sets it).
+      </div>
+
+      <h3>Paragraph C — which rules apply and where do properties come from?</h3>
+      <div class="answer-box">
+        Both <code>p</code> (0,0,0,1) and <code>#warning</code> (0,1,0,0) match.
+        ID beats element on every conflicting property.
+        Result: color:darkred, font-size:0.8rem, font-style:italic, text-transform:uppercase, letter-spacing:0.15em, border, padding:10px, background:#fff0f0, font-family:Courier New from <code>#warning</code>;
+        line-height:1.4 from <code>p</code>.
+      </div>
+
+      <h3>Paragraph D — all four rules match. Which color wins and why?</h3>
+      <div class="answer-box">
+        Four rules set <code>color</code>: p(gray 0,0,0,1), .info(steelblue 0,0,1,0), #warning(darkred 0,1,0,0), #warning.info(darkorange 0,1,1,0).
+        The browser compares scores column by column left to right. <code>#warning.info</code> has b=1 AND c=1, giving 0,1,1,0 — higher than #warning's 0,1,0,0 in the c column.
+        Winner: <strong>darkorange</strong> from <code>#warning.info</code>.
+      </div>
+
+      <h3>Paragraph D — which font-family wins and why?</h3>
+      <div class="answer-box">
+        Three rules set <code>font-family</code>: p(Georgia 0,0,0,1), .info(Arial 0,0,1,0), #warning(Courier New 0,1,0,0).
+        <code>#warning.info</code> does NOT declare font-family at all, so it cannot win for that property.
+        The highest-specificity rule that does declare font-family is <code>#warning</code> at 0,1,0,0.
+        Winner: <strong>'Courier New', monospace</strong> from <code>#warning</code>.
+      </div>
+
+      <h3>External vs Internal CSS for h1 — what happens?</h3>
+      <div class="answer-box">
+        <strong>Step 1</strong> (external style.css only): h1 is steelblue, italic, padding 10px.<br>
+        <strong>Step 2</strong> (internal &lt;style&gt; added): h1 becomes darkorchid; italic and padding remain.<br>
+        <strong>Why?</strong> Both rules use selector <code>h1</code> — identical specificity (0,0,0,1).
+        When specificity is equal the cascade uses <em>source order</em>: the &lt;link&gt; tag loads style.css first,
+        then the &lt;style&gt; block is parsed. The internal rule is last, so its color declaration overrides the external one.
+        Properties not re-declared in the internal block (font-style, padding) still come from style.css.
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Anita Ciociltea &mdash; Built with HTML &amp; CSS &mdash;
+       <a href="contact.html">Contact me</a></p>
+  </footer>
+
+</body>
+</html>

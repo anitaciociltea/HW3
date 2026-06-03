@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Course homepage</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    body {
+      display: flex;
+      flex-direction: column; 
+      margin: 0;
+      font-family: Arial;
+    }
+
+    nav ul {
+      display: block;
+      list-style: none;
+      padding: 0;
+    }
+
+    nav li {
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    section, header, main, footer {
+      display: block;
+      width: 100%;
+      padding: 10px;
+    }
+
+    table {
+      display: table; /* keeps tables unchanged */
+      width: auto;
+    }
+
+    h2 {
+      margin-left: 10px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>My course homepage</h1>
+    <p>Optional tagline here.</p>
+  </header>
+
+  <section class="hero">
+    <div class="hero-overlay">
+      <h1 class="hero-title">My Portfolio</h1>
+    </div>
+  </section>
+
+  <nav aria-label="Main navigation">
+    <ul>
+      <li><a href="./formular.html">Formular</a></li>
+      <li><a href="#">Resources</a></li>
+      <li><a href="./card.html">Business card</a></li>
+      <li><a href="./cv.html">CV</a></li>
+    </ul>
+  </nav>
+
+  <main id="main-content">
+    <section>
+      <h2>About me / Course goals</h2>
+      <p>My name is Anita Ciociltea, I am programme in year 1 at AI, and I want to be able to create my own site at the end of this semester.</p>
+    </section>
+
+    <section>
+      <h2>Photo</h2>
+      <img src="https://wallpapercave.com/wp/wp4300684.jpg" 
+           alt="A picture of a lamb jumping on a field."
+           width="400" height="300">
+    </section>
+
+    <section>
+      <h2>Personal Skills</h2>
+
+      <table class="skills-table">
+
+        <tr class="skills-header">
+          <td colspan="3">PERSONAL SKILLS</td>
+        </tr>
+
+        <tr>
+          <td class="category" rowspan="3">Programming</td>
+          <td>Python</td>
+          <td class="highlight-green">JavaScript</td>
+        </tr>
+
+        <tr>
+          <td>C/C++</td>
+          <td class="highlight-red">Java</td>
+        </tr>
+
+        <tr>
+          <td>Java</td>
+          <td>-</td>
+        </tr>
+
+        <tr>
+          <td class="category" rowspan="4">Design</td>
+          <td colspan="2">Figma</td>
+        </tr>
+
+        <tr>
+          <td colspan="2">Adobe XD</td>
+        </tr>
+
+        <tr>
+          <td colspan="2">Photoshop</td>
+        </tr>
+
+        <tr>
+          <td colspan="2">UI/UX</td>
+        </tr>
+
+        <tr>
+          <td class="category">Other</td>
+          <td colspan="2" style="font-weight: bold;">Git</td>
+        </tr>
+
+      </table>
+    </section>
+
+    <section>
+      <h2>Portfolio</h2>
+
+      <table border="1">
+        <caption>My Personal Projects Portfolio</caption>
+        <thead>
+          <tr>
+            <th scope="col">Project Name</th>
+            <th scope="col">Description</th>
+            <th scope="col">Technologies</th>
+            <th scope="col">Difficulty</th>
+            <th scope="col">Link</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr>
+            <td>Portfolio Website</td>
+            <td>A personal portfolio to showcase my projects and skills.</td>
+            <td>
+              <ul>
+                <li>HTML</li>
+                <li>CSS</li>
+                <li>JavaScript</li>
+              </ul>
+            </td>
+            <td>
+              <select>
+                <option>Low</option>
+                <option>Medium</option>
+                <option>High</option>
+              </select>
+            </td>
+            <td><a href="https://github.com/anitaciociltea/portfolio" target="_blank">GitHub</a></td>
+          </tr>
+
+          <tr>
+            <td>Weather App</td>
+            <td>An app to display weather information for any city.</td>
+            <td>
+              <ul>
+                <li>React</li>
+                <li>API Integration</li>
+                <li>CSS</li>
+              </ul>
+            </td>
+            <td>
+              <select>
+                <option>Low</option>
+                <option>Medium</option>
+                <option>High</option>
+              </select>
+            </td>
+            <td><a href="https://github.com/anitaciociltea/weather-app" target="_blank">GitHub</a></td>
+          </tr>
+
+          <tr>
+            <td rowspan="2">E-commerce Platform</td>
+            <td rowspan="2">A platform for buying and selling products online.</td>
+            <td>
+              <ul>
+                <li>Node.js</li>
+                <li>Express</li>
+                <li>MongoDB</li>
+              </ul>
+            </td>
+            <td>
+              <select>
+                <option>Low</option>
+                <option>Medium</option>
+                <option>High</option>
+              </select>
+            </td>
+            <td><a href="https://github.com/anitaciociltea/ecommerce-platform" target="_blank">GitHub</a></td>
+          </tr>
+
+          <tr>
+            <td colspan="3">Technologies: Backend, Database, and Deployment</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Anita Ciociltea · Web design · 2</p>
+  </footer>
+
+</body>
+</html>
+```

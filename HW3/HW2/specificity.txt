@@ -1,0 +1,123 @@
+
+
+SPECIFICITY SCORING SYSTEM
+---------------------------
+(a, b, c, d) where:
+  a = inline style (1 or 0)
+  b = number of ID selectors
+  c = number of class/attribute/pseudo-class selectors
+  d = number of element/pseudo-element selectors
+
+Higher value in an earlier column always beats a lower one,
+regardless of later columns.
+
+
+RULE SCORES
+-----------
+  p              (0,0,0,1)  -> color: gray
+  .info          (0,0,1,0)  -> color: steelblue
+  #warning       (0,1,0,0)  -> color: darkred
+  #warning.info  (0,1,1,0)  -> color: darkorange
+  style=""       (1,0,0,0)  -> beats all stylesheet rules
+
+
+QUESTION 1 — Properties for each paragraph and their source
+------------------------------------------------------------
+
+PARAGRAPH A  <p>Paragraph A</p>
+  Matches: p (0,0,0,1) only.
+  color:       gray          <- p
+  font-size:   1rem          <- p
+  font-family: Georgia,serif <- p
+  line-height: 1.4           <- p
+  padding:     4px 0         <- p
+
+PARAGRAPH B  <p class="info">Paragraph B</p>
+  Matches: p (0,0,0,1) and .info (0,0,1,0).
+  Class beats element on every conflict.
+  color:            steelblue       <- .info  (wins over p)
+  font-size:        1.25rem         <- .info  (wins over p)
+  font-family:      Arial,sans-serif<- .info  (wins over p)
+  background-color: #e8f4fd         <- .info  (only .info sets this)
+  padding:          8px 14px        <- .info  (wins over p)
+  border-left:      5px solid steel <- .info  (only .info sets this)
+  line-height:      1.4             <- p      (only p sets this)
+
+PARAGRAPH C  <p id="warning">Paragraph C</p>
+  Matches: p (0,0,0,1) and #warning (0,1,0,0).
+  ID beats element on every conflict.
+  color:            darkred              <- #warning
+  font-size:        0.8rem              <- #warning
+  font-style:       italic              <- #warning
+  text-transform:   uppercase           <- #warning
+  letter-spacing:   0.15em             <- #warning
+  border:           2px dashed darkred  <- #warning
+  padding:          10px               <- #warning
+  background-color: #fff0f0            <- #warning
+  font-family:      Courier New,mono   <- #warning
+  line-height:      1.4                <- p
+
+PARAGRAPH D  <p class="info" id="warning">Paragraph D</p>
+  Matches: p (0,0,0,1), .info (0,0,1,0), #warning (0,1,0,0), #warning.info (0,1,1,0).
+  #warning.info has the highest score for the properties it declares.
+  color:            darkorange          <- #warning.info (0,1,1,0)
+  font-size:        1.1rem             <- #warning.info
+  font-style:       normal             <- #warning.info
+  letter-spacing:   0.03em            <- #warning.info
+  background-color: #fff7e0           <- #warning.info
+  border:           2px solid orange  <- #warning.info
+  font-family:      Courier New,mono  <- #warning (0,1,0,0) — see Q3
+  padding:          8px 14px          <- .info (0,0,1,0) — #warning.info doesn't set padding
+  line-height:      1.4               <- p
+  text-transform:   uppercase         <- #warning (only #warning sets this)
+
+
+QUESTION 2 — color for Paragraph D
+------------------------------------
+Four rules declare color:
+  p              gray       (0,0,0,1)
+  .info          steelblue  (0,0,1,0)
+  #warning       darkred    (0,1,0,0)
+  #warning.info  darkorange (0,1,1,0)  <-- WINNER
+
+Comparison: #warning.info has b=1, c=1 -> (0,1,1,0).
+#warning alone is (0,1,0,0). In the c column #warning.info
+scores 1 vs 0, so it wins. Displayed color = darkorange.
+
+font-family for Paragraph D:
+Three rules declare font-family:
+  p        Georgia (0,0,0,1)
+  .info    Arial   (0,0,1,0)
+  #warning Courier (0,1,0,0)  <-- WINNER
+  #warning.info does NOT declare font-family.
+
+Because #warning.info is silent on font-family, the next
+highest rule that does declare it is #warning (0,1,0,0).
+Displayed font-family = 'Courier New', monospace.
+
+
+QUESTION 3 — External vs Internal CSS for h1
+---------------------------------------------
+style.css (external, loaded via <link>):
+  h1 { color: steelblue; font-style: italic; padding: 10px; }
+
+After adding internal <style> in <head>:
+  h1 { color: darkorchid; }
+
+Result:
+  Step 1 (external only): h1 is steelblue, italic, 10px padding.
+  Step 2 (internal added): h1 becomes darkorchid; italic and padding
+  are still applied (they are not overridden).
+
+Why?
+Both rules use selector "h1" — identical specificity (0,0,0,1).
+When specificity is equal the browser uses SOURCE ORDER: the <link>
+element is parsed before the <style> block in the <head>, so the
+external file is read first. The internal <style> comes after, making
+its "color: darkorchid" the last declaration the browser sees for
+that property. Last declaration wins -> color = darkorchid.
+Properties not re-declared internally (font-style, padding) remain
+from style.css.
+
+Key takeaway: specificity decides the winner when selectors differ;
+when specificity is equal, source order (later = wins) decides.

@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio — Anita Ciociltea</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+
+    .portfolio-hero {
+      background: linear-gradient(135deg, #EEEDFE 0%, #d4f0ff 50%, #E1F5EE 100%);
+      border-radius: var(--radius-lg);
+      padding: 3rem 2.5rem;
+      margin-bottom: 3rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .portfolio-hero::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 260px; height: 260px;
+      border-radius: 50%;
+      background: rgba(127,119,221,0.10);
+      animation: float 6s ease-in-out infinite;
+    }
+    .portfolio-hero::after {
+      content: '';
+      position: absolute;
+      bottom: -40px; left: 40px;
+      width: 150px; height: 150px;
+      border-radius: 50%;
+      background: rgba(35,169,206,0.10);
+      animation: float 8s ease-in-out infinite reverse;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-18px); }
+    }
+    .portfolio-hero h1 { margin-bottom: 0.5rem; }
+    .portfolio-hero p  { color: var(--clr-muted); font-size: 1.1rem; margin-bottom: 0; }
+
+    .stats-row {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin: 2rem 0;
+    }
+    .stat-card {
+      background: var(--clr-surface);
+      border: 1.5px solid var(--clr-border);
+      border-radius: var(--radius-md);
+      padding: 1.25rem 1.75rem;
+      flex: 1;
+      min-width: 140px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .stat-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 24px rgba(127,119,221,0.18);
+    }
+    .stat-number {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--clr-primary);
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--clr-muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-top: 0.3rem;
+    }
+
+    .form-section {
+      background: var(--clr-surface);
+      border: 1.5px solid var(--clr-border);
+      border-radius: var(--radius-md);
+      padding: 2rem;
+      box-shadow: var(--shadow);
+      margin-top: 1.5rem;
+    }
+
+    .error-msg {
+      color: var(--clr-coral);
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-top: 0.25rem;
+      display: none;
+    }
+    .error-msg.visible {
+      display: block;
+    }
+    .field-error input,
+    .field-error select,
+    .field-error textarea {
+      border-color: var(--clr-coral) !important;
+      box-shadow: 0 0 0 3px rgba(216,90,48,0.15) !important;
+    }
+    .field-ok input,
+    .field-ok select,
+    .field-ok textarea {
+      border-color: #3B6D11 !important;
+    }
+
+    .img-preview {
+      margin-top: 0.5rem;
+      width: 100%;
+      max-height: 120px;
+      object-fit: cover;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--clr-border);
+      display: none;
+    }
+    .img-preview.visible { display: block; }
+
+    .form-actions {
+      display: flex;
+      gap: 1rem;
+      justify-content: flex-end;
+      margin-top: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .btn-reset {
+      background: transparent;
+      border: 2px solid var(--clr-muted);
+      color: var(--clr-muted);
+      padding: 0.65rem 1.5rem;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+    .btn-reset:hover { background: #f0eefe; color: var(--clr-primary-dark); border-color: var(--clr-primary); }
+    .btn-reset:focus { outline: 3px solid rgba(127,119,221,0.4); }
+
+    #toast {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      background: #3B6D11;
+      color: #fff;
+      padding: 0.85rem 1.5rem;
+      border-radius: var(--radius-md);
+      font-weight: 600;
+      font-size: 0.95rem;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.18);
+      transform: translateY(100px);
+      opacity: 0;
+      transition: transform 0.35s, opacity 0.35s;
+      z-index: 1000;
+      pointer-events: none;
+    }
+    #toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    #projects-table-section {
+      margin-top: 3rem;
+      display: none;
+    }
+    #projects-table-section.visible {
+      display: block;
+    }
+
+    .proj-thumb {
+      width: 64px;
+      height: 48px;
+      object-fit: cover;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--clr-border);
+    }
+    .thumb-placeholder {
+      width: 64px;
+      height: 48px;
+      background: linear-gradient(135deg, #EEEDFE, #d4f0ff);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      border: 1.5px solid var(--clr-border);
+    }
+
+    @keyframes rowIn {
+      from { opacity: 0; transform: translateX(-16px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+    tbody tr.new-row {
+      animation: rowIn 0.4s ease forwards;
+    }
+    .deco-icons {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin: 1.5rem 0;
+    }
+    .deco-icon {
+      background: var(--clr-surface);
+      border: 1.5px solid var(--clr-border);
+      border-radius: var(--radius-md);
+      padding: 0.75rem 1rem;
+      font-size: 1.4rem;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s;
+      cursor: default;
+      user-select: none;
+    }
+    .deco-icon:hover { transform: scale(1.15) rotate(-5deg); }
+
+    @media (max-width: 700px) {
+      .proj-thumb, .thumb-placeholder { width: 42px; height: 32px; font-size: 1rem; }
+      .form-actions { justify-content: stretch; }
+      .form-actions button { flex: 1; }
+      .stats-row { flex-direction: column; }
+    }
+
+    .char-count {
+      font-size: 0.78rem;
+      color: var(--clr-muted);
+      text-align: right;
+      margin-top: 0.2rem;
+    }
+    .char-count.warn { color: var(--clr-coral); }
+
+    .btn-delete {
+      background: transparent;
+      border: 1.5px solid var(--clr-coral);
+      color: var(--clr-coral);
+      border-radius: var(--radius-sm);
+      padding: 0.3rem 0.7rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+      white-space: nowrap;
+    }
+    .btn-delete:hover { background: var(--clr-coral); color: #fff; }
+    .btn-delete:focus { outline: 3px solid rgba(216,90,48,0.35); }
+
+    @keyframes rowOut {
+      from { opacity: 1; transform: translateX(0); }
+      to   { opacity: 0; transform: translateX(40px); }
+    }
+    tbody tr.removing {
+      animation: rowOut 0.3s ease forwards;
+    }
+  </style>
+</head>
+<body>
+
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header>
+    <a href="index.html" class="site-title">Anita<span>Ciociltea</span></a>
+    <nav aria-label="Main navigation">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About / CV</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="portfolio.html" class="active" aria-current="page">Portfolio</a></li>
+        <li><a href="overview.html">Overview</a></li>
+        <li><a href="card.html">Business Card</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="chatbot.html">Chatbot</a></li>
+        <li><a href="specificity.html">Specificity</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+
+    <section class="portfolio-hero" aria-label="Portfolio introduction">
+      <span class="badge">Projects</span>
+      <h1>My Project Portfolio</h1>
+      <p>Add your projects:</p>
+    </section>
+
+    <div class="deco-icons" aria-hidden="true" role="presentation">
+      <span class="deco-icon" title="HTML">🌐</span>
+      <span class="deco-icon" title="CSS">🎨</span>
+      <span class="deco-icon" title="JavaScript">⚡</span>
+      <span class="deco-icon" title="Python">🐍</span>
+      <span class="deco-icon" title="Git">🌿</span>
+      <span class="deco-icon" title="Database">🗄️</span>
+      <span class="deco-icon" title="Design">✏️</span>
+    </div>
+
+    <div class="stats-row" aria-live="polite" aria-label="Portfolio statistics">
+      <div class="stat-card">
+        <div class="stat-number" id="stat-total">0</div>
+        <div class="stat-label">Projects Added</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" id="stat-done">0</div>
+        <div class="stat-label">Complete</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" id="stat-prog">0</div>
+        <div class="stat-label">In Work</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" id="stat-plan">0</div>
+        <div class="stat-label">Planned</div>
+      </div>
+    </div>
+
+    <hr class="section-divider" />
+
+    <section aria-labelledby="form-heading">
+      <h2 id="form-heading">Add a New Project</h2>
+      <p style="color:var(--clr-muted);font-size:0.95rem;margin-bottom:1rem;">
+        Fill in all required fields <span class="required-mark" aria-hidden="true">*</span> and click <strong>Add Project</strong>.
+      </p>
+
+      <div class="form-section">
+        <form
+          id="portfolio-form"
+          novalidate
+          aria-label="Add project form"
+          aria-describedby="form-instructions"
+        >
+          <p id="form-instructions" class="sr-only" style="position:absolute;left:-9999px;">
+            Complete all required fields. Error messages will appear below each field if validation fails.
+          </p>
+
+          <fieldset>
+            <legend>Project Information</legend>
+
+            <div class="form-group" id="grp-name">
+              <label for="proj-name">
+                Project Name <span class="required-mark" aria-hidden="true">*</span>
+              </label>
+              <input
+                type="text"
+                id="proj-name"
+                name="proj-name"
+                required
+                aria-required="true"
+                aria-describedby="err-name"
+                placeholder="e.g. My Awesome App"
+                maxlength="80"
+                autocomplete="off"
+              />
+              <span class="error-msg" id="err-name" role="alert">Please enter a project name (3–80 characters).</span>
+            </div>
+
+            <div class="form-group" id="grp-desc">
+              <label for="proj-desc">
+                Description <span class="required-mark" aria-hidden="true">*</span>
+              </label>
+              <textarea
+                id="proj-desc"
+                name="proj-desc"
+                required
+                aria-required="true"
+                aria-describedby="err-desc desc-count"
+                placeholder="Briefly describe what this project does..."
+                maxlength="300"
+                rows="3"
+              ></textarea>
+              <span class="char-count" id="desc-count" aria-live="polite">0 / 300</span>
+              <span class="error-msg" id="err-desc" role="alert">Please enter a description (10–300 characters).</span>
+            </div>
+
+            <div class="form-group" id="grp-url">
+              <label for="proj-url">
+                Project URL <span style="font-weight:400;color:var(--clr-muted);">(optional if the project has the status "Planned")</span>
+              </label>
+              <input
+              type="url"
+              id="proj-url"
+              name="proj-url"
+              aria-describedby="err-url"
+              placeholder="https://github.com/yourusername/project"
+              autocomplete="off"
+            />
+              <span class="error-msg" id="err-url" role="alert">Please enter a valid URL starting with https://</span>
+            </div>
+
+          </fieldset>
+
+          <fieldset>
+            <legend>Project Details</legend>
+
+            <div class="form-group" id="grp-tech">
+              <label for="proj-tech">
+                Technologies Used <span class="required-mark" aria-hidden="true">*</span>
+              </label>
+              <input
+                type="text"
+                id="proj-tech"
+                name="proj-tech"
+                required
+                aria-required="true"
+                aria-describedby="err-tech tech-hint"
+                placeholder="e.g. HTML5, CSS3, JavaScript"
+                maxlength="120"
+                autocomplete="off"
+              />
+              <span id="tech-hint" style="font-size:0.78rem;color:var(--clr-muted);">Separate technologies with commas.</span>
+              <span class="error-msg" id="err-tech" role="alert">Please list at least one technology.</span>
+            </div>
+
+            <div class="form-group" id="grp-status">
+              <label for="proj-status">
+                Status <span class="required-mark" aria-hidden="true">*</span>
+              </label>
+              <select
+                id="proj-status"
+                name="proj-status"
+                required
+                aria-required="true"
+                aria-describedby="err-status"
+              >
+                <option value="">-- Select a status --</option>
+                <option value="done">✅ Complete</option>
+                <option value="prog">🔄 In Work</option>
+                <option value="plan">📋 Planned</option>
+              </select>
+              <span class="error-msg" id="err-status" role="alert">Please select a project status.</span>
+            </div>
+
+            <div class="form-group" id="grp-date">
+              <label for="proj-date">
+                Completion Date <span style="font-weight:400;color:var(--clr-muted);">(optional if the status of the project is "Planned")</span>
+              </label>
+              <input
+                type="date"
+                id="proj-date"
+                name="proj-date"
+                required
+                aria-required="true"
+                aria-describedby="err-date"
+              />
+              <span class="error-msg" id="err-date" role="alert">Please select a completion date.</span>
+            </div>
+
+            <div class="form-group" id="grp-img">
+              <label for="proj-img">Thumbnail Image URL <span style="font-weight:400;color:var(--clr-muted);">(optional)</span></label>
+              <input
+                type="url"
+                id="proj-img"
+                name="proj-img"
+                aria-describedby="err-img img-hint"
+                placeholder="https://example.com/screenshot.png"
+                autocomplete="off"
+              />
+              <span id="img-hint" style="font-size:0.78rem;color:var(--clr-muted);">Must start with https:// if provided.</span>
+              <span class="error-msg" id="err-img" role="alert">Image URL must start with https://</span>
+              <img
+                id="img-preview"
+                class="img-preview"
+                src=""
+                alt="Project thumbnail preview"
+                loading="lazy"
+              />
+            </div>
+
+          </fieldset>
+
+          <div class="form-actions">
+            <button type="button" class="btn-reset" id="btn-reset" aria-label="Reset form">
+              ↺ Reset
+            </button>
+            <button type="submit" id="btn-submit" class="btn btn-primary" style="padding:0.75rem 2rem;font-size:1rem;border:none;">
+              ＋ Add Project
+            </button>
+          </div>
+
+        </form>
+      </div>
+    </section>
+
+    <section
+      id="projects-table-section"
+      aria-labelledby="table-heading"
+    >
+      <h2 id="table-heading">Submitted Projects</h2>
+      <p style="color:var(--clr-muted);font-size:0.95rem;margin-bottom:0.5rem;" id="table-count" aria-live="polite"></p>
+
+      <div class="table-wrapper">
+        <table id="projects-table" aria-label="Submitted projects">
+          <caption>Projects added via the portfolio form</caption>
+          <thead>
+            <tr>
+              <th scope="col">#</th>
+              <th scope="col">Thumbnail</th>
+              <th scope="col">Project Name</th>
+              <th scope="col">Description</th>
+              <th scope="col">URL</th>
+              <th scope="col">Technologies</th>
+              <th scope="col">Status</th>
+              <th scope="col">Date</th>
+              <th scope="col">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="projects-tbody">
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="toast" role="status" aria-live="polite" aria-atomic="true">✓ Project added successfully!</div>
+
+  <footer>
+    <p>&copy; 2026 Anita Ciociltea &mdash; Built with HTML &amp; CSS &mdash;
+       <a href="contact.html">Contact me</a></p>
+  </footer>
+
+  <script>
+  (function () {
+    'use strict';
+
+    const STORAGE_KEY = 'portfolio_projects';
+
+    const form      = document.getElementById('portfolio-form');
+    const tbody     = document.getElementById('projects-tbody');
+    const section   = document.getElementById('projects-table-section');
+    const toast     = document.getElementById('toast');
+    const btnReset  = document.getElementById('btn-reset');
+    const descArea  = document.getElementById('proj-desc');
+    const descCount = document.getElementById('desc-count');
+    const imgInput  = document.getElementById('proj-img');
+    const imgPrev   = document.getElementById('img-preview');
+
+    const statTotal  = document.getElementById('stat-total');
+    const statDone   = document.getElementById('stat-done');
+    const statProg   = document.getElementById('stat-prog');
+    const statPlan   = document.getElementById('stat-plan');
+    const tableCount = document.getElementById('table-count');
+
+    let rowCount = 0;
+    const stats = { done: 0, prog: 0, plan: 0 };
+
+    function loadProjects() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      } catch { return []; }
+    }
+
+    function saveProjects(projects) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(projects));
+    }
+
+    descArea.addEventListener('input', () => {
+      const len = descArea.value.length;
+      descCount.textContent = len + ' / 300';
+      descCount.classList.toggle('warn', len > 270);
+    });
+
+    imgInput.addEventListener('input', () => {
+      const val = imgInput.value.trim();
+      if (val.startsWith('https://')) {
+        imgPrev.src = val;
+        imgPrev.classList.add('visible');
+        imgPrev.onerror = () => { imgPrev.classList.remove('visible'); };
+      } else {
+        imgPrev.classList.remove('visible');
+        imgPrev.src = '';
+      }
+    });
+
+    function setError(groupId, errId, show) {
+      const grp = document.getElementById(groupId);
+      const err = document.getElementById(errId);
+      if (show) {
+        grp.classList.add('field-error');
+        grp.classList.remove('field-ok');
+        err.classList.add('visible');
+      } else {
+        grp.classList.remove('field-error');
+        grp.classList.add('field-ok');
+        err.classList.remove('visible');
+      }
+      return !show;
+    }
+
+    function validateForm() {
+      let valid = true;
+      const name   = document.getElementById('proj-name').value.trim();
+      const desc   = document.getElementById('proj-desc').value.trim();
+      const url    = document.getElementById('proj-url').value.trim();
+      const tech   = document.getElementById('proj-tech').value.trim();
+      const status = document.getElementById('proj-status').value;
+      const img    = document.getElementById('proj-img').value.trim();
+
+      valid = setError('grp-name',   'err-name',   name.length < 3 || name.length > 80)  && valid;
+      valid = setError('grp-desc',   'err-desc',   desc.length < 10 || desc.length > 300) && valid;
+      valid = setError('grp-url',    'err-url',    url !== '' && !url.startsWith('https://')) && valid;
+      valid = setError('grp-tech',   'err-tech',   tech.length < 1)                        && valid;
+      valid = setError('grp-status', 'err-status', status === '')                           && valid;
+
+      if (img !== '' && !img.startsWith('https://')) {
+        setError('grp-img', 'err-img', true);
+        valid = false;
+      } else {
+        setError('grp-img', 'err-img', false);
+      }
+
+      return valid;
+    }
+
+    ['proj-name','proj-desc','proj-url','proj-tech','proj-status','proj-date','proj-img'].forEach(id => {
+      const el = document.getElementById(id);
+      el.addEventListener('blur', validateForm);
+      el.addEventListener('input', () => {
+        const grp = el.closest('[id^="grp-"]');
+        if (grp && grp.classList.contains('field-error')) validateForm();
+      });
+    });
+
+    function escHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    function statusBadge(val) {
+      const map = {
+        done: ['status-done', 'Complete'],
+        prog: ['status-prog', 'In Progress'],
+        plan: ['status-plan', 'Planned']
+      };
+      const [cls, label] = map[val] || ['status-plan', val];
+      return `<span class="status ${cls}">${label}</span>`;
+    }
+
+    function formatDate(val) {
+      if (!val) return '—';
+      const [y, m, d] = val.split('-');
+      const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+      return `${d} ${months[+m - 1]} ${y}`;
+    }
+
+    function truncate(str, max) {
+      return str.length > max ? str.slice(0, max) + '…' : str;
+    }
+
+    function rebuildStats(projects) {
+      rowCount = projects.length;
+      stats.done = projects.filter(p => p.status === 'done').length;
+      stats.prog = projects.filter(p => p.status === 'prog').length;
+      stats.plan = projects.filter(p => p.status === 'plan').length;
+      statTotal.textContent = rowCount;
+      statDone.textContent  = stats.done;
+      statProg.textContent  = stats.prog;
+      statPlan.textContent  = stats.plan;
+      tableCount.textContent = rowCount === 1
+        ? '1 project listed below.'
+        : `${rowCount} projects listed below.`;
+    }
+
+    //delete a project 
+    function deleteProject(trEl, storageIndex) {
+      trEl.classList.add('removing');
+      trEl.addEventListener('animationend', () => {
+        trEl.remove();
+        const projects = loadProjects();
+        projects.splice(storageIndex, 1);
+        saveProjects(projects);
+        tbody.innerHTML = '';
+        if (projects.length === 0) {
+          section.classList.remove('visible');
+        } else {
+          projects.forEach((p, i) => insertRow(p, i + 1, false));
+          rebuildStats(projects);
+          section.classList.add('visible');
+        }
+      }, { once: true });
+    }
+
+    function insertRow(data, index, animate) {
+      const tr = document.createElement('tr');
+      if (animate) tr.classList.add('new-row');
+
+      const urlCell = data.url
+        ? `<a href="${escHtml(data.url)}" target="_blank" rel="noopener noreferrer">View ↗</a>`
+        : '—';
+
+      const thumb = data.img
+        ? `<img src="${escHtml(data.img)}" alt="Thumbnail for ${escHtml(data.name)}" class="proj-thumb" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><span class="thumb-placeholder" style="display:none" aria-hidden="true">📁</span>`
+        : `<span class="thumb-placeholder" aria-hidden="true">📁</span>`;
+
+      const techTags = data.tech.split(',').map(t => `<span class="tag">${escHtml(t.trim())}</span>`).join(' ');
+
+      tr.innerHTML = `
+        <th scope="row">${index}</th>
+        <td>${thumb}</td>
+        <td><strong>${escHtml(data.name)}</strong></td>
+        <td title="${escHtml(data.desc)}">${escHtml(truncate(data.desc, 80))}</td>
+        <td>${urlCell}</td>
+        <td>${techTags}</td>
+        <td>${statusBadge(data.status)}</td>
+        <td>${formatDate(data.date)}</td>
+        <td><button class="btn-delete" aria-label="Delete project ${escHtml(data.name)}">🗑 Delete</button></td>
+      `;
+
+      //delete button
+      tr.querySelector('.btn-delete').addEventListener('click', () => {
+        const storageIndex = index - 1;
+        deleteProject(tr, storageIndex);
+      });
+
+      tbody.appendChild(tr);
+      if (animate) tr.addEventListener('animationend', () => tr.classList.remove('new-row'), { once: true });
+    }
+
+    function restoreProjects() {
+      const projects = loadProjects();
+      if (projects.length === 0) return;
+      projects.forEach((p, i) => insertRow(p, i + 1, false));
+      rebuildStats(projects);
+      section.classList.add('visible');
+    }
+
+    function showToast() {
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 3000);
+    }
+
+    function resetFormUI() {
+      form.reset();
+      descCount.textContent = '0 / 300';
+      descCount.classList.remove('warn');
+      imgPrev.classList.remove('visible');
+      imgPrev.src = '';
+      form.querySelectorAll('[id^="grp-"]').forEach(el => el.classList.remove('field-ok', 'field-error'));
+      form.querySelectorAll('.error-msg').forEach(el => el.classList.remove('visible'));
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      if (!validateForm()) {
+        const firstErr = form.querySelector('.field-error input, .field-error select, .field-error textarea');
+        if (firstErr) firstErr.focus();
+        return;
+      }
+
+      const data = {
+        name:   document.getElementById('proj-name').value.trim(),
+        desc:   document.getElementById('proj-desc').value.trim(),
+        url:    document.getElementById('proj-url').value.trim(),
+        tech:   document.getElementById('proj-tech').value.trim(),
+        status: document.getElementById('proj-status').value,
+        date:   document.getElementById('proj-date').value,
+        img:    document.getElementById('proj-img').value.trim()
+      };
+
+      const projects = loadProjects();
+      projects.push(data);
+      saveProjects(projects);
+
+      rebuildStats(projects);
+      insertRow(data, projects.length, true);
+      section.classList.add('visible');
+      section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      showToast();
+      resetFormUI();
+    });
+
+    btnReset.addEventListener('click', function () {
+      resetFormUI();
+      document.getElementById('proj-name').focus();
+    });
+
+    restoreProjects();
+
+  })();
+  </script>
+
+</body>
+</html>

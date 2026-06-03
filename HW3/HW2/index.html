@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home — Anita Ciociltea</title>
+
+  <link rel="stylesheet" href="styles.css" />
+
+  <style>
+    .hero {
+      background: linear-gradient(135deg, #EEEDFE 0%, #d4f0ff 50%, #E1F5EE 100%);
+    }
+    .skills-table tbody tr:nth-child(even) td {
+      background-color: #f0eefe;
+    }
+    .skills-table tbody tr:nth-child(odd) td {
+      background-color: #fafafe;
+    }
+  </style>
+</head>
+<body>
+
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header>
+    <a href="index.html" class="site-title">Anita<span>Ciociltea</span></a>
+    <nav aria-label="Main navigation">
+      <ul>
+        <li><a href="index.html"     class="active" aria-current="page">Home</a></li>
+        <li><a href="about.html">About / CV</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="portfolio.html">Portfolio</a></li>
+        <li><a href="overview.html">Overview</a></li>
+        <li><a href="card.html">Business Card</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="chatbot.html">Chatbot</a></li>
+        <li><a href="specificity.html">Specificity</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+
+    <section class="hero" aria-label="Introduction">
+      <div class="hero-text">
+        <span class="badge">AI Student · Year 1 · UVT</span>
+        <h1>Hi, I'm Anita<br>Ciociltea</h1>
+        <p>I build clean, accessible, and thoughtful web experiences — and I'm just getting started.</p>
+        <div class="flex-gap">
+          <a href="projects.html" class="btn btn-primary">View Projects</a>
+          <a href="contact.html"  class="btn btn-outline">Contact Me</a>
+        </div>
+      </div>
+      <div class="hero-avatar" aria-hidden="true">AC</div>
+    </section>
+
+    <section aria-labelledby="about-h">
+      <h2 id="about-h">About Me</h2>
+      <div class="card" style="max-width:720px;">
+        <p>My name is <strong>Anita Ciociltea</strong>. I am a first-year student in the
+           Artificial Intelligence programme at the West University of Timișoara.</p>
+        <p>I want to be able to create my own full-stack web application by the end of this
+           semester. Outside of studying I enjoy photography, hiking, and sports.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="skills-h">
+      <h2 id="skills-h">Personal Skills</h2>
+      <div class="table-wrapper">
+        <table class="skills-table" aria-label="Personal skills overview">
+          <caption>Personal Skills</caption>
+          <thead>
+            <tr>
+              <th scope="col">Category</th>
+              <th scope="col">Skill A</th>
+              <th scope="col">Skill B</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="category" rowspan="3">Programming</td>
+              <td>Python</td>
+              <td style="background:#d4f7d4;font-weight:600;color:#2a6e00;">JavaScript</td>
+            </tr>
+            <tr>
+              <td>C / C++</td>
+              <td style="background:#fde8e8;color:#8b0000;">Java (learning)</td>
+            </tr>
+            <tr><td>SQL</td><td>—</td></tr>
+            <tr>
+              <td class="category" rowspan="4">Design</td>
+              <td colspan="2">Figma</td>
+            </tr>
+            <tr><td colspan="2">Adobe XD</td></tr>
+            <tr><td colspan="2">Photoshop</td></tr>
+            <tr><td colspan="2">UI / UX Principles</td></tr>
+            <tr>
+              <td class="category">Other</td>
+              <td colspan="2" style="font-weight:bold;">Git &amp; GitHub</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="portfolio-h">
+      <h2 id="portfolio-h">Portfolio</h2>
+      <div class="table-wrapper">
+        <table aria-label="Project portfolio">
+          <caption>My Personal Projects Portfolio</caption>
+          <thead>
+            <tr>
+              <th scope="col">Project Name</th>
+              <th scope="col">Description</th>
+              <th scope="col">Technologies</th>
+              <th scope="col">Status</th>
+              <th scope="col">Link</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Sorting Algorithms Study</td>
+              <td>A program that checks multiple sorting algorithms on multiple types of lists and returns a comparison table.</td>
+              <td>Python · Algorithms</td>
+              <td><span class="status status-done">Complete</span></td>
+              <td><a href="https://github.com/anitaciociltea/Sorting-Alg.git" target="_blank" rel="noopener">GitHub</a></td>
+            </tr>
+            <tr>
+              <td>Local Bakery Website</td>
+              <td>Client project for a Timișoara bakery — mobile-first design, photo gallery, and an online pre-order form.</td>
+              <td>HTML5 · CSS3</td>
+              <td><span class="status status-prog">In work</span></td>
+              <td><a href="https://github.com/anitaciociltea" target="_blank" rel="noopener">GitHub</a></td>
+            </tr>
+            <tr>
+              <td>Personal Portfolio (this site)</td>
+              <td>My personal brand portfolio built as a university assignment — multi-page, semantic, validated, published on GitHub Pages.</td>
+              <td>HTML5 · CSS3 · GitHub Pages</td>
+              <td><span class="status status-done">Complete</span></td>
+              <td><a href="https://github.com/anitaciociltea/portfolio" target="_blank" rel="noopener">GitHub</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Anita Ciociltea &mdash; Built with HTML &amp; CSS &mdash;
+       <a href="contact.html">Contact me</a></p>
+  </footer>
+
+</body>
+</html>

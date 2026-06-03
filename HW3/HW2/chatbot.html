@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chatbot — Anita Ciociltea</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="chatbot.css" />
+</head>
+<body>
+
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header>
+    <a href="index.html" class="site-title">Anita<span>Ciociltea</span></a>
+    <nav aria-label="Main navigation">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About / CV</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="portfolio.html">Portfolio</a></li>
+        <li><a href="overview.html">Overview</a></li>
+        <li><a href="card.html">Business Card</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="chatbot.html" class="active" aria-current="page">Chatbot</a></li>
+        <li><a href="specificity.html">Specificity</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <div class="chat-wrapper">
+
+      <h1>Portfolio Chatbot</h1>
+      <p class="chat-intro">
+        Ask me anything about Anita's skills, projects, education, or contact details.
+        Type your question and press Send (or hit Enter).
+      </p>
+
+      <!-- Chat window: messages are inserted here by JS -->
+      <div id="chat-window" role="log" aria-live="polite" aria-label="Chat messages"></div>
+
+      <!-- Input form: submit event handled in chatbot.js -->
+      <form id="chat-form" aria-label="Chat input form" novalidate>
+        <input
+          type="text"
+          id="chat-input"
+          name="chat-input"
+          autocomplete="off"
+          placeholder="Type your question here..."
+          aria-label="Your question"
+          maxlength="200"
+        />
+        <button type="submit" id="chat-send">Send</button>
+      </form>
+
+      <!-- Hint buttons: clicking pre-fills the input -->
+      <div class="chat-hints">
+        <p>Not sure what to ask? Try one of these:</p>
+        <div class="hints-list">
+          <button type="button" class="hint-btn">What are your skills?</button>
+          <button type="button" class="hint-btn">Tell me about your projects</button>
+          <button type="button" class="hint-btn">Where do you study?</button>
+          <button type="button" class="hint-btn">How can I contact you?</button>
+          <button type="button" class="hint-btn">What is your GitHub?</button>
+          <button type="button" class="hint-btn">What are your hobbies?</button>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Anita Ciociltea &mdash; Built with HTML &amp; CSS &mdash;
+       <a href="contact.html">Contact me</a></p>
+  </footer>
+
+  <!-- JS loaded at end of body so DOM is ready -->
+  <script src="chatbot.js"></script>
+
+</body>
+</html>

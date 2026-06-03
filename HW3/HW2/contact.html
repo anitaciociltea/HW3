@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact — Anita Ciociltea</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header>
+    <a href="index.html" class="site-title">Anita<span>Ciociltea</span></a>
+    <nav aria-label="Main navigation">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About / CV</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="portfolio.html">Portfolio</a></li>
+        <li><a href="overview.html">Overview</a></li>
+        <li><a href="card.html">Business Card</a></li>
+        <li><a href="contact.html" class="active" aria-current="page">Contact</a></li>
+        <li><a href="chatbot.html">Chatbot</a></li>
+        <li><a href="specificity.html">Specificity</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content" class="form-page">
+
+    <h1>Contact Me</h1>
+    <p style="color:var(--clr-muted);font-size:1.05rem;margin-bottom:2rem;">
+      Have a question or want to work together? Fill in the form below.
+    </p>
+
+    <form action="#" method="post" novalidate aria-label="Contact form">
+
+      <fieldset>
+        <legend>Personal Details</legend>
+
+        <div class="form-group">
+          <label for="fname">Full Name <span class="required-mark" aria-hidden="true">*</span></label>
+          <input type="text" id="fname" name="fname" required autocomplete="name"
+                 placeholder="e.g. Jane Doe" aria-required="true" />
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email Address <span class="required-mark" aria-hidden="true">*</span></label>
+          <input type="email" id="email" name="email" required autocomplete="email"
+                 placeholder="you@example.com" aria-required="true" />
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Your Message</legend>
+
+        <div class="form-group">
+          <label for="subject">Subject</label>
+          <select id="subject" name="subject">
+            <option value="">-- Select a topic --</option>
+            <option value="collab">Collaboration</option>
+            <option value="feedback">Feedback</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="message">Message <span class="required-mark" aria-hidden="true">*</span></label>
+          <textarea id="message" name="message" required aria-required="true"
+                    placeholder="Write your message here..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <p style="font-weight:600;font-size:.9rem;margin-bottom:.5rem;color:var(--clr-text);">
+            Preferred contact method
+          </p>
+          <div class="radio-group">
+            <label><input type="radio" name="contact_method" value="email" checked> Email</label>
+            <label><input type="radio" name="contact_method" value="github"> GitHub</label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <div class="checkbox-group">
+            <label>
+              <input type="checkbox" name="newsletter" value="yes">
+              Subscribe to occasional updates
+            </label>
+          </div>
+        </div>
+      </fieldset>
+
+      <div class="form-submit">
+        <button type="submit">Send Message</button>
+      </div>
+
+    </form>
+
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Anita Ciociltea &mdash; Built with HTML &amp; CSS &mdash;
+       <a href="contact.html">Contact me</a></p>
+  </footer>
+
+</body>
+</html>
